@@ -25,12 +25,12 @@ namespace AZM.Domain.Entities
         public double? Latitude { get; private set; }
         public double? Longitude { get; private set; }
         public DateTime? LocationUpdatedAt { get; private set; }
-        public bool ShareLocation { get; private set; }
+        public bool ShareLocation { get; private set; }=false;
 
         public void SetLocationSharing(bool enabled)
         {
             ShareLocation = enabled;
-            if (!enabled)
+            if (enabled)
             {
                 Latitude = null;
                 Longitude = null;

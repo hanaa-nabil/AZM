@@ -40,8 +40,9 @@ namespace AZM.Application.Users.Handlers
 
             var me = await _users.GetByIdWithDetailsAsync(cmd.UserId);
             if (me?.Profile is null) return Result<bool>.Failure("Profile not found.", 404);
-            if (!me.Profile.ShareLocation)
-                return Result<bool>.Failure("Turn on location sharing first.", 400);
+            //if (!me.Profile.ShareLocation)
+            //    return Result<bool>.Failure("Turn on location sharing first.", 400);
+
 
             me.Profile.UpdateLocation(cmd.Latitude, cmd.Longitude);
             await _users.UpdateAsync(me);

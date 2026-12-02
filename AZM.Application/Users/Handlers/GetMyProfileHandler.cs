@@ -51,7 +51,8 @@ namespace AZM.Application.Users.Handlers
                 CreatedAtUtc = user.CreatedAtUtc,
                 FcmToken = user.FcmToken,
                 FollowersCount = followersCount,
-                FollowingCount = followingCount
+                FollowingCount = followingCount,
+                ShareLocation= user.Profile?.ShareLocation ?? false,
             };
         }
     }

@@ -20,7 +20,12 @@ namespace AZM.Application.Users.Handlers
             var user = await _users.GetByIdWithDetailsAsync(cmd.UserId);
             if (user?.Profile is null) return Result<bool>.Failure("Profile not found.", 404);
 
+            //user.Profile.SetLocationSharing(cmd.Enabled);
+            //await _users.UpdateAsync(user);
+
+            Console.WriteLine($"Enabled received: {cmd.Enabled}");
             user.Profile.SetLocationSharing(cmd.Enabled);
+            Console.WriteLine($"After set: {user.Profile.ShareLocation}");
             await _users.UpdateAsync(user);
             return Result<bool>.Success(true);
         }

@@ -33,7 +33,7 @@ namespace AZM.Application.DTOs.User
         public double? Latitude { get; private set; }
         public double? Longitude { get; private set; }
         public DateTime? LocationUpdatedAt { get; private set; }
-        public bool ShareLocation { get; private set; }
+        public bool ShareLocation { get;  set; }
 
         public void SetLocationSharing(bool enabled)
         {

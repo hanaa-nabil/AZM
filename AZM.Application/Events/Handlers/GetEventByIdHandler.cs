@@ -56,6 +56,7 @@ namespace AZM.Application.Events.Handlers
                         Id = p.UserId,
                         FullName = $"{p.User.FirstName} {p.User.LastName}".Trim(),
                         AvatarUrl = p.User.ProfilePhotoUrl,
+                        Username = p.User.UserName ?? string.Empty,
                         IsVerified = p.User.IsIdVerified && p.User.IsFaceVerified,
                         JoinedAt = p.JoinedAt,
                         Status = p.Status.ToString()
